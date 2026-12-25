@@ -1,0 +1,207 @@
+group,feature,definition
+PPG morphology,sys_time_median,Systolic time: time from pulse onset to the systolic peak (s); median over the cycles of the window
+PPG morphology,sys_time_iqr,Systolic time: time from pulse onset to the systolic peak (s); interquartile range over the cycles of the window
+PPG morphology,sys_time_mean,Systolic time: time from pulse onset to the systolic peak (s); mean over the cycles of the window
+PPG morphology,sys_time_std,Systolic time: time from pulse onset to the systolic peak (s); standard deviation over the cycles of the window
+PPG morphology,sys_time_p05,Systolic time: time from pulse onset to the systolic peak (s); 5th percentile over the cycles of the window
+PPG morphology,sys_time_p95,Systolic time: time from pulse onset to the systolic peak (s); 95th percentile over the cycles of the window
+PPG morphology,sys_time_p95_05,Systolic time: time from pulse onset to the systolic peak (s); 95th minus 5th percentile over the cycles of the window
+PPG morphology,sys_widt_20_median,Pulse width at 20% of the systolic amplitude (s); median over the cycles of the window
+PPG morphology,sys_widt_20_iqr,Pulse width at 20% of the systolic amplitude (s); interquartile range over the cycles of the window
+PPG morphology,sys_widt_20_mean,Pulse width at 20% of the systolic amplitude (s); mean over the cycles of the window
+PPG morphology,sys_widt_20_std,Pulse width at 20% of the systolic amplitude (s); standard deviation over the cycles of the window
+PPG morphology,sys_widt_20_p05,Pulse width at 20% of the systolic amplitude (s); 5th percentile over the cycles of the window
+PPG morphology,sys_widt_20_p95,Pulse width at 20% of the systolic amplitude (s); 95th percentile over the cycles of the window
+PPG morphology,sys_widt_20_p95_05,Pulse width at 20% of the systolic amplitude (s); 95th minus 5th percentile over the cycles of the window
+PPG morphology,sys_widt_40_median,Pulse width at 40% of the systolic amplitude (s); median over the cycles of the window
+PPG morphology,sys_widt_40_iqr,Pulse width at 40% of the systolic amplitude (s); interquartile range over the cycles of the window
+PPG morphology,sys_widt_40_mean,Pulse width at 40% of the systolic amplitude (s); mean over the cycles of the window
+PPG morphology,sys_widt_40_std,Pulse width at 40% of the systolic amplitude (s); standard deviation over the cycles of the window
+PPG morphology,sys_widt_40_p05,Pulse width at 40% of the systolic amplitude (s); 5th percentile over the cycles of the window
+PPG morphology,sys_widt_40_p95,Pulse width at 40% of the systolic amplitude (s); 95th percentile over the cycles of the window
+PPG morphology,sys_widt_40_p95_05,Pulse width at 40% of the systolic amplitude (s); 95th minus 5th percentile over the cycles of the window
+PPG morphology,sys_widt_60_median,Pulse width at 60% of the systolic amplitude (s); median over the cycles of the window
+PPG morphology,sys_widt_60_iqr,Pulse width at 60% of the systolic amplitude (s); interquartile range over the cycles of the window
+PPG morphology,sys_widt_60_mean,Pulse width at 60% of the systolic amplitude (s); mean over the cycles of the window
+PPG morphology,sys_widt_60_std,Pulse width at 60% of the systolic amplitude (s); standard deviation over the cycles of the window
+PPG morphology,sys_widt_60_p05,Pulse width at 60% of the systolic amplitude (s); 5th percentile over the cycles of the window
+PPG morphology,sys_widt_60_p95,Pulse width at 60% of the systolic amplitude (s); 95th percentile over the cycles of the window
+PPG morphology,sys_widt_60_p95_05,Pulse width at 60% of the systolic amplitude (s); 95th minus 5th percentile over the cycles of the window
+PPG morphology,sys_widt_80_median,Pulse width at 80% of the systolic amplitude (s); median over the cycles of the window
+PPG morphology,sys_widt_80_iqr,Pulse width at 80% of the systolic amplitude (s); interquartile range over the cycles of the window
+PPG morphology,sys_widt_80_mean,Pulse width at 80% of the systolic amplitude (s); mean over the cycles of the window
+PPG morphology,sys_widt_80_std,Pulse width at 80% of the systolic amplitude (s); standard deviation over the cycles of the window
+PPG morphology,sys_widt_80_p05,Pulse width at 80% of the systolic amplitude (s); 5th percentile over the cycles of the window
+PPG morphology,sys_widt_80_p95,Pulse width at 80% of the systolic amplitude (s); 95th percentile over the cycles of the window
+PPG morphology,sys_widt_80_p95_05,Pulse width at 80% of the systolic amplitude (s); 95th minus 5th percentile over the cycles of the window
+PPG morphology,sys_to_off_median,Time from the systolic peak to the end of the cycle (s); median over the cycles of the window
+PPG morphology,sys_to_off_iqr,Time from the systolic peak to the end of the cycle (s); interquartile range over the cycles of the window
+PPG morphology,sys_to_off_mean,Time from the systolic peak to the end of the cycle (s); mean over the cycles of the window
+PPG morphology,sys_to_off_std,Time from the systolic peak to the end of the cycle (s); standard deviation over the cycles of the window
+PPG morphology,sys_to_off_p05,Time from the systolic peak to the end of the cycle (s); 5th percentile over the cycles of the window
+PPG morphology,sys_to_off_p95,Time from the systolic peak to the end of the cycle (s); 95th percentile over the cycles of the window
+PPG morphology,sys_to_off_p95_05,Time from the systolic peak to the end of the cycle (s); 95th minus 5th percentile over the cycles of the window
+PPG morphology,r4_median,Ratio of the peak-to-end time to the cycle duration; median over the cycles of the window
+PPG morphology,r4_iqr,Ratio of the peak-to-end time to the cycle duration; interquartile range over the cycles of the window
+PPG morphology,r4_mean,Ratio of the peak-to-end time to the cycle duration; mean over the cycles of the window
+PPG morphology,r4_std,Ratio of the peak-to-end time to the cycle duration; standard deviation over the cycles of the window
+PPG morphology,r4_p05,Ratio of the peak-to-end time to the cycle duration; 5th percentile over the cycles of the window
+PPG morphology,r4_p95,Ratio of the peak-to-end time to the cycle duration; 95th percentile over the cycles of the window
+PPG morphology,r4_p95_05,Ratio of the peak-to-end time to the cycle duration; 95th minus 5th percentile over the cycles of the window
+PPG morphology,area_onset_max_median,Area under the cycle from pulse onset to the point of maximum upslope; median over the cycles of the window
+PPG morphology,area_onset_max_iqr,Area under the cycle from pulse onset to the point of maximum upslope; interquartile range over the cycles of the window
+PPG morphology,area_onset_max_mean,Area under the cycle from pulse onset to the point of maximum upslope; mean over the cycles of the window
+PPG morphology,area_onset_max_std,Area under the cycle from pulse onset to the point of maximum upslope; standard deviation over the cycles of the window
+PPG morphology,area_onset_max_p05,Area under the cycle from pulse onset to the point of maximum upslope; 5th percentile over the cycles of the window
+PPG morphology,area_onset_max_p95,Area under the cycle from pulse onset to the point of maximum upslope; 95th percentile over the cycles of the window
+PPG morphology,area_onset_max_p95_05,Area under the cycle from pulse onset to the point of maximum upslope; 95th minus 5th percentile over the cycles of the window
+PPG morphology,area_max_sys_median,Area under the cycle from the point of maximum upslope to the systolic peak; median over the cycles of the window
+PPG morphology,area_max_sys_iqr,Area under the cycle from the point of maximum upslope to the systolic peak; interquartile range over the cycles of the window
+PPG morphology,area_max_sys_mean,Area under the cycle from the point of maximum upslope to the systolic peak; mean over the cycles of the window
+PPG morphology,area_max_sys_std,Area under the cycle from the point of maximum upslope to the systolic peak; standard deviation over the cycles of the window
+PPG morphology,area_max_sys_p05,Area under the cycle from the point of maximum upslope to the systolic peak; 5th percentile over the cycles of the window
+PPG morphology,area_max_sys_p95,Area under the cycle from the point of maximum upslope to the systolic peak; 95th percentile over the cycles of the window
+PPG morphology,area_max_sys_p95_05,Area under the cycle from the point of maximum upslope to the systolic peak; 95th minus 5th percentile over the cycles of the window
+PPG morphology,area_onset_sys_median,Area under the cycle from pulse onset to the systolic peak; median over the cycles of the window
+PPG morphology,area_onset_sys_iqr,Area under the cycle from pulse onset to the systolic peak; interquartile range over the cycles of the window
+PPG morphology,area_onset_sys_mean,Area under the cycle from pulse onset to the systolic peak; mean over the cycles of the window
+PPG morphology,area_onset_sys_std,Area under the cycle from pulse onset to the systolic peak; standard deviation over the cycles of the window
+PPG morphology,area_onset_sys_p05,Area under the cycle from pulse onset to the systolic peak; 5th percentile over the cycles of the window
+PPG morphology,area_onset_sys_p95,Area under the cycle from pulse onset to the systolic peak; 95th percentile over the cycles of the window
+PPG morphology,area_onset_sys_p95_05,Area under the cycle from pulse onset to the systolic peak; 95th minus 5th percentile over the cycles of the window
+PPG morphology,mean_slope_onset_sys_median,Mean slope from pulse onset to the systolic peak; median over the cycles of the window
+PPG morphology,mean_slope_onset_sys_iqr,Mean slope from pulse onset to the systolic peak; interquartile range over the cycles of the window
+PPG morphology,mean_slope_onset_sys_mean,Mean slope from pulse onset to the systolic peak; mean over the cycles of the window
+PPG morphology,mean_slope_onset_sys_std,Mean slope from pulse onset to the systolic peak; standard deviation over the cycles of the window
+PPG morphology,mean_slope_onset_sys_p05,Mean slope from pulse onset to the systolic peak; 5th percentile over the cycles of the window
+PPG morphology,mean_slope_onset_sys_p95,Mean slope from pulse onset to the systolic peak; 95th percentile over the cycles of the window
+PPG morphology,mean_slope_onset_sys_p95_05,Mean slope from pulse onset to the systolic peak; 95th minus 5th percentile over the cycles of the window
+PPG morphology,mean_slope_sys_offset_median,Mean slope from the systolic peak to the end of the cycle; median over the cycles of the window
+PPG morphology,mean_slope_sys_offset_iqr,Mean slope from the systolic peak to the end of the cycle; interquartile range over the cycles of the window
+PPG morphology,mean_slope_sys_offset_mean,Mean slope from the systolic peak to the end of the cycle; mean over the cycles of the window
+PPG morphology,mean_slope_sys_offset_std,Mean slope from the systolic peak to the end of the cycle; standard deviation over the cycles of the window
+PPG morphology,mean_slope_sys_offset_p05,Mean slope from the systolic peak to the end of the cycle; 5th percentile over the cycles of the window
+PPG morphology,mean_slope_sys_offset_p95,Mean slope from the systolic peak to the end of the cycle; 95th percentile over the cycles of the window
+PPG morphology,mean_slope_sys_offset_p95_05,Mean slope from the systolic peak to the end of the cycle; 95th minus 5th percentile over the cycles of the window
+PPG morphology,area_recon_median,Area under the sum of the two fitted Gaussian waves; median over the cycles of the window
+PPG morphology,area_recon_iqr,Area under the sum of the two fitted Gaussian waves; interquartile range over the cycles of the window
+PPG morphology,area_recon_mean,Area under the sum of the two fitted Gaussian waves; mean over the cycles of the window
+PPG morphology,area_recon_std,Area under the sum of the two fitted Gaussian waves; standard deviation over the cycles of the window
+PPG morphology,area_recon_p05,Area under the sum of the two fitted Gaussian waves; 5th percentile over the cycles of the window
+PPG morphology,area_recon_p95,Area under the sum of the two fitted Gaussian waves; 95th percentile over the cycles of the window
+PPG morphology,area_recon_p95_05,Area under the sum of the two fitted Gaussian waves; 95th minus 5th percentile over the cycles of the window
+PPG morphology,area_ppg_median,Area under the length-normalised cycle; median over the cycles of the window
+PPG morphology,area_ppg_iqr,Area under the length-normalised cycle; interquartile range over the cycles of the window
+PPG morphology,area_ppg_mean,Area under the length-normalised cycle; mean over the cycles of the window
+PPG morphology,area_ppg_std,Area under the length-normalised cycle; standard deviation over the cycles of the window
+PPG morphology,area_ppg_p05,Area under the length-normalised cycle; 5th percentile over the cycles of the window
+PPG morphology,area_ppg_p95,Area under the length-normalised cycle; 95th percentile over the cycles of the window
+PPG morphology,area_ppg_p95_05,Area under the length-normalised cycle; 95th minus 5th percentile over the cycles of the window
+PPG morphology,area_overlap_median,Overlap area between the incident and the reflected wave; median over the cycles of the window
+PPG morphology,area_overlap_iqr,Overlap area between the incident and the reflected wave; interquartile range over the cycles of the window
+PPG morphology,area_overlap_mean,Overlap area between the incident and the reflected wave; mean over the cycles of the window
+PPG morphology,area_overlap_std,Overlap area between the incident and the reflected wave; standard deviation over the cycles of the window
+PPG morphology,area_overlap_p05,Overlap area between the incident and the reflected wave; 5th percentile over the cycles of the window
+PPG morphology,area_overlap_p95,Overlap area between the incident and the reflected wave; 95th percentile over the cycles of the window
+PPG morphology,area_overlap_p95_05,Overlap area between the incident and the reflected wave; 95th minus 5th percentile over the cycles of the window
+PPG morphology,skew_ppg_median,Skewness of the cycle; median over the cycles of the window
+PPG morphology,skew_ppg_iqr,Skewness of the cycle; interquartile range over the cycles of the window
+PPG morphology,skew_ppg_mean,Skewness of the cycle; mean over the cycles of the window
+PPG morphology,skew_ppg_std,Skewness of the cycle; standard deviation over the cycles of the window
+PPG morphology,skew_ppg_p05,Skewness of the cycle; 5th percentile over the cycles of the window
+PPG morphology,skew_ppg_p95,Skewness of the cycle; 95th percentile over the cycles of the window
+PPG morphology,skew_ppg_p95_05,Skewness of the cycle; 95th minus 5th percentile over the cycles of the window
+PPG morphology,skew_recon_median,Skewness of the sum of the two fitted Gaussian waves; median over the cycles of the window
+PPG morphology,skew_recon_iqr,Skewness of the sum of the two fitted Gaussian waves; interquartile range over the cycles of the window
+PPG morphology,skew_recon_mean,Skewness of the sum of the two fitted Gaussian waves; mean over the cycles of the window
+PPG morphology,skew_recon_std,Skewness of the sum of the two fitted Gaussian waves; standard deviation over the cycles of the window
+PPG morphology,skew_recon_p05,Skewness of the sum of the two fitted Gaussian waves; 5th percentile over the cycles of the window
+PPG morphology,skew_recon_p95,Skewness of the sum of the two fitted Gaussian waves; 95th percentile over the cycles of the window
+PPG morphology,skew_recon_p95_05,Skewness of the sum of the two fitted Gaussian waves; 95th minus 5th percentile over the cycles of the window
+PPG morphology,sys_amp_median,Systolic amplitude: peak minus onset value of the scaled cycle; median over the cycles of the window
+PPG morphology,sys_amp_iqr,Systolic amplitude: peak minus onset value of the scaled cycle; interquartile range over the cycles of the window
+PPG morphology,sys_amp_mean,Systolic amplitude: peak minus onset value of the scaled cycle; mean over the cycles of the window
+PPG morphology,sys_amp_std,Systolic amplitude: peak minus onset value of the scaled cycle; standard deviation over the cycles of the window
+PPG morphology,sys_amp_p05,Systolic amplitude: peak minus onset value of the scaled cycle; 5th percentile over the cycles of the window
+PPG morphology,sys_amp_p95,Systolic amplitude: peak minus onset value of the scaled cycle; 95th percentile over the cycles of the window
+PPG morphology,sys_amp_p95_05,Systolic amplitude: peak minus onset value of the scaled cycle; 95th minus 5th percentile over the cycles of the window
+PPG morphology,area_ref_rt_inc_median,Area of the reflected wave divided by the time to the peak of the incident wave; median over the cycles of the window
+PPG morphology,area_ref_rt_inc_iqr,Area of the reflected wave divided by the time to the peak of the incident wave; interquartile range over the cycles of the window
+PPG morphology,area_ref_rt_inc_mean,Area of the reflected wave divided by the time to the peak of the incident wave; mean over the cycles of the window
+PPG morphology,area_ref_rt_inc_std,Area of the reflected wave divided by the time to the peak of the incident wave; standard deviation over the cycles of the window
+PPG morphology,area_ref_rt_inc_p05,Area of the reflected wave divided by the time to the peak of the incident wave; 5th percentile over the cycles of the window
+PPG morphology,area_ref_rt_inc_p95,Area of the reflected wave divided by the time to the peak of the incident wave; 95th percentile over the cycles of the window
+PPG morphology,area_ref_rt_inc_p95_05,Area of the reflected wave divided by the time to the peak of the incident wave; 95th minus 5th percentile over the cycles of the window
+PPG respiratory,riav_amplitude_median_segment,RIAV (amplitude variation): median breath amplitude (peak minus starting trough)
+PPG respiratory,riav_amplitude_iqr_segment,RIAV (amplitude variation): interquartile range of the breath amplitude
+PPG respiratory,riav_rising_area_median_segment,RIAV (amplitude variation): median area under the rising part of the breath
+PPG respiratory,riav_falling_area_median_segment,RIAV (amplitude variation): median area under the falling part of the breath
+PPG respiratory,riav_rising_slope_median_segment,RIAV (amplitude variation): median slope of the rising part of the breath
+PPG respiratory,riav_falling_slope_median_segment,RIAV (amplitude variation): median slope of the falling part of the breath
+PPG respiratory,riav_rising_time_median_segment,RIAV (amplitude variation): median duration of the rising part of the breath (s)
+PPG respiratory,riav_falling_time_median_segment,RIAV (amplitude variation): median duration of the falling part of the breath (s)
+PPG respiratory,riav_median_rr_segment,RIAV (amplitude variation): median respiratory rate (breaths per minute)
+PPG respiratory,riav_iqr_rr_segment,RIAV (amplitude variation): interquartile range of the respiratory rate
+PPG respiratory,riav_rmssd_rr_segment,RIAV (amplitude variation): root mean square of successive differences of the respiratory rate
+PPG respiratory,riiv_amplitude_median_segment,RIIV (intensity variation): median breath amplitude (peak minus starting trough)
+PPG respiratory,riiv_amplitude_iqr_segment,RIIV (intensity variation): interquartile range of the breath amplitude
+PPG respiratory,riiv_rising_area_median_segment,RIIV (intensity variation): median area under the rising part of the breath
+PPG respiratory,riiv_falling_area_median_segment,RIIV (intensity variation): median area under the falling part of the breath
+PPG respiratory,riiv_rising_slope_median_segment,RIIV (intensity variation): median slope of the rising part of the breath
+PPG respiratory,riiv_falling_slope_median_segment,RIIV (intensity variation): median slope of the falling part of the breath
+PPG respiratory,riiv_rising_time_median_segment,RIIV (intensity variation): median duration of the rising part of the breath (s)
+PPG respiratory,riiv_falling_time_median_segment,RIIV (intensity variation): median duration of the falling part of the breath (s)
+PPG respiratory,riiv_median_rr_segment,RIIV (intensity variation): median respiratory rate (breaths per minute)
+PPG respiratory,riiv_iqr_rr_segment,RIIV (intensity variation): interquartile range of the respiratory rate
+PPG respiratory,riiv_rmssd_rr_segment,RIIV (intensity variation): root mean square of successive differences of the respiratory rate
+PPG respiratory,rifv_median_rr_segment,RIFV (frequency variation): median respiratory rate (breaths per minute)
+PPG respiratory,rifv_mean_rr_segment,RIFV (frequency variation): mean respiratory rate (breaths per minute)
+PPG respiratory,rifv_sd_rr_segment,RIFV (frequency variation): standard deviation of the respiratory rate
+PPG respiratory,rifv_iqr_rr_segment,RIFV (frequency variation): interquartile range of the respiratory rate
+PPG respiratory,rifv_rmssd_rr_segment,RIFV (frequency variation): root mean square of successive differences of the respiratory rate
+PPG respiratory,rifv_cv_rr_segment,RIFV (frequency variation): coefficient of variation of the respiratory rate
+PRV,prv_MeanNN,Mean of the intervals (ms)
+PRV,prv_MedianNN,Median of the intervals (ms)
+PRV,prv_SDNN,Standard deviation of the intervals (ms)
+PRV,prv_RMSSD,Root mean square of successive differences (ms)
+PRV,prv_SDSD,Standard deviation of successive differences (ms)
+PRV,prv_pNN50,Share of successive differences above 50 ms (%)
+PRV,prv_pNN20,Share of successive differences above 20 ms (%)
+PRV,prv_CVNN,SDNN divided by MeanNN (%)
+PRV,prv_CVSD,RMSSD divided by MeanNN
+PRV,prv_HTI,Triangular index: number of intervals divided by the height of their histogram (bin 7.8125 ms)
+PRV,prv_VLF,Power in 0.0033-0.04 Hz
+PRV,prv_LF,Power in 0.04-0.15 Hz
+PRV,prv_HF,Power in 0.15-0.40 Hz
+PRV,prv_TP,Total power (VLF + LF + HF)
+PRV,prv_LFHF,LF divided by HF
+PRV,prv_LFnu,LF in normalised units: 100 x LF / (LF + HF)
+PRV,prv_HFnu,HF in normalised units: 100 x HF / (LF + HF)
+PRV,prv_SD1,Poincare plot: spread perpendicular to the line of identity
+PRV,prv_SD2,Poincare plot: spread along the line of identity
+PRV,prv_SD1SD2,SD1 divided by SD2
+PRV,prv_SampEn,"Sample entropy (dimension 2, tolerance 0.2 x SDNN)"
+PRV,prv_DFA_a1,Short-term detrended fluctuation exponent (scales 4-16 beats)
+PRV,prv_CSI,Cardiac sympathetic index: SD2 / SD1
+PRV,prv_CVI,Cardiac vagal index: log10(16 x SD1 x SD2)
+PRV,prv_GI,Guzik index of heart rate asymmetry (%)
+PRV,prv_SI,Slope index of heart rate asymmetry (%)
+PRV,prv_AI,Area index of heart rate asymmetry (%)
+PRV,prv_PIP,Percentage of inflection points
+PRV,prv_IALS,Inverse of the average length of acceleration / deceleration runs
+PRV,prv_PSS,Percentage of intervals in short runs (fewer than 3)
+PRV,prv_PAS,Percentage of intervals in alternation runs (4 or more)
+PRV,prv_MFDFA_a1_Width,Multifractal DFA: width of the singularity spectrum
+PRV,prv_MFDFA_a1_Peak,Multifractal DFA: position of the spectrum peak
+PRV,prv_MFDFA_a1_Delta,Multifractal DFA: height difference of the spectrum ends
+PRV,prv_MFDFA_a1_Asymmetry,Multifractal DFA: asymmetry of the spectrum
+PRV,prv_MadNN,Median absolute deviation of the intervals (ms)
+PRV,prv_IQRNN,Interquartile range of the intervals (ms)
+PRV,prv_Prc20NN,20th percentile of the intervals (ms)
+PRV,prv_Prc80NN,80th percentile of the intervals (ms)
+PRV,prv_MinNN,Shortest interval (ms)
+PRV,prv_MaxNN,Longest interval (ms)
+PRV,prv_MCVNN,MadNN divided by MedianNN
+PRV,prv_HFD,Higuchi fractal dimension (k max 10)
+PRV,prv_KFD,Katz fractal dimension
+PRV,prv_LZC,Lempel-Ziv complexity

@@ -1,0 +1,5 @@
+numpy
+scipy
+scikit-learn
+neurokit2
+torch        # only needed for ppg_age/age_model.py
