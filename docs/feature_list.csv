@@ -184,9 +184,9 @@ PRV,prv_SampEn,"Sample entropy (dimension 2, tolerance 0.2 x SDNN)"
 PRV,prv_DFA_a1,Short-term detrended fluctuation exponent (scales 4-16 beats)
 PRV,prv_CSI,Cardiac sympathetic index: SD2 / SD1
 PRV,prv_CVI,Cardiac vagal index: log10(16 x SD1 x SD2)
-PRV,prv_GI,Guzik index of heart rate asymmetry (%)
-PRV,prv_SI,Slope index of heart rate asymmetry (%)
-PRV,prv_AI,Area index of heart rate asymmetry (%)
+PRV,prv_GI,Asymmetry index (Guzik): share of the squared distances to the line of identity contributed by points above it (%); equal to the C1d index
+PRV,prv_SI,Asymmetry index (slope): share of the squared phase angles relative to the line of identity contributed by points above it (%)
+PRV,prv_AI,Asymmetry index (area): share of the sector areas contributed by points above the line of identity (%)
 PRV,prv_PIP,Percentage of inflection points
 PRV,prv_IALS,Inverse of the average length of acceleration / deceleration runs
 PRV,prv_PSS,Percentage of intervals in short runs (fewer than 3)

@@ -85,7 +85,7 @@ class TwoScaleAgeNet(nn.Module):
     n_out = 1 (regression) or n_classes (classification)."""
     def __init__(self, in_ch, W, n_out, task_type, stem_channels=(16, 32, 32, 64), stem_kernel=7, stem_stride=2,
                  tcn_channels=64, tcn_kernel=5, tcn_dilations=(1, 2, 4, 8, 16, 32, 64, 128), tcn_n_convs=2,
-                 pool="stats", pool_stats=("mean", "std"), attn_hidden=32, dropout=0.0, **kw):
+                 pool="stats", pool_stats=("mean", "std"), attn_hidden=32, dropout=0.0):
         super().__init__()
         self.task_type = task_type
         self.stem = BeatEncoder(in_ch, stem_channels, stem_kernel, stem_stride)

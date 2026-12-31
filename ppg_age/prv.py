@@ -99,7 +99,7 @@ def _hra_frag(nn):
     ta = np.sum(area)
     if ta > 0:
         out["AI"] = float(100.0 * np.sum(area[up]) / ta)
-    # --- fragmentation (spec §3.4) ---
+    # --- fragmentation ---
     d = np.diff(nn)
     s = np.sign(d); s[s == 0] = 1
     inflect = np.sum(s[1:] != s[:-1])                  # sign changes of diff(nn)

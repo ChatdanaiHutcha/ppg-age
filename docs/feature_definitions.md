@@ -126,9 +126,9 @@ Systolic peaks are detected with the Elgendi method of NeuroKit2 on the filtered
 | `prv_DFA_a1` | Short-term detrended fluctuation exponent (scales 4-16 beats) |
 | `prv_CSI` | Cardiac sympathetic index: SD2 / SD1 |
 | `prv_CVI` | Cardiac vagal index: log10(16 x SD1 x SD2) |
-| `prv_GI` | Guzik index of heart rate asymmetry (%) |
-| `prv_SI` | Slope index of heart rate asymmetry (%) |
-| `prv_AI` | Area index of heart rate asymmetry (%) |
+| `prv_GI` | Asymmetry index (Guzik): share of the squared distances to the line of identity contributed by points above it (%); equal to the C1d index |
+| `prv_SI` | Asymmetry index (slope): share of the squared phase angles relative to the line of identity contributed by points above it (%) |
+| `prv_AI` | Asymmetry index (area): share of the sector areas contributed by points above the line of identity (%) |
 | `prv_PIP` | Percentage of inflection points |
 | `prv_IALS` | Inverse of the average length of acceleration / deceleration runs |
 | `prv_PSS` | Percentage of intervals in short runs (fewer than 3) |

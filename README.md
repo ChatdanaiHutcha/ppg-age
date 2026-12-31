@@ -1,6 +1,6 @@
-# [PAPER TITLE]
+# Age-Related Changes in PPG Across Sleep and Surgical Datasets and Their Effect on Blood Pressure Estimation
 
-Code and result tables for the paper "[PAPER TITLE]" ([AUTHOR NAMES], [VENUE, YEAR]).
+Code and result tables for the paper "Age-Related Changes in PPG Across Sleep and Surgical Datasets and Their Effect on Blood Pressure Estimation" (Chatdanai Hutchaleelaha, Sorrakrit Wannawong, Theerawit Wilaiprasitporn, under review).
 
 This repository contains:
 
@@ -33,8 +33,8 @@ It does not contain the datasets, the dataset loaders, or the training scripts.
 ## Installation
 
 ```bash
-git clone [REPOSITORY URL]
-cd [REPOSITORY NAME]
+git clone https://github.com/ChatdanaiHutcha/ppg-age.git
+cd ppg-age
 pip install -r requirements.txt
 ```
 
@@ -113,6 +113,8 @@ The datasets are not distributed here. They can be requested from their sources:
 
 A group is computed for a window only when the signal supports it: at least one valid cardiac cycle for morphology, breaths covering at least 60% of the window in all three respiratory signals, and at least 10 peak-to-peak intervals for PRV. `extract_window_features` returns NaN for a missing group and reports it in `has_morphology`, `has_respiratory`, and `has_prv`.
 
+The respiratory features assume a 300-second window: the respiratory signals are built on a fixed 300-second grid and the coverage is measured against 300 seconds. A shorter window loses the respiratory group (its coverage falls below 60%), and only the first 300 seconds of a longer window are used for it. The morphology and PRV features work with any window length.
+
 ## Age model (Experiment 2)
 
 [ppg_age/age_model.py](ppg_age/age_model.py) holds the network definition (356,513 parameters):
@@ -170,8 +172,15 @@ The prediction of a model is the mean of its five cross-validation models.
 
 ## Citation
 
-```
-[CITATION]
+The paper is under review. Until it is published, please cite it as:
+
+```bibtex
+@unpublished{hutchaleelaha2026ppgage,
+  title  = {Age-Related Changes in {PPG} Across Sleep and Surgical Datasets and Their Effect on Blood Pressure Estimation},
+  author = {Hutchaleelaha, Chatdanai and Wannawong, Sorrakrit and Wilaiprasitporn, Theerawit},
+  note   = {Under review},
+  year   = {2026}
+}
 ```
 
 ## License

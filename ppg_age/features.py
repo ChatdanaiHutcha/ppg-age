@@ -11,8 +11,8 @@ from . import config as C
 from . import morphology, respiratory, prv
 from .preprocessing import clean_ppg
 
-MORPHOLOGY_FEATURES = list(morphology.vascular_feature_names())      # 133
-RESPIRATORY_FEATURES = list(respiratory.SURR_FEATURE_NAMES)          # 28
+MORPHOLOGY_FEATURES = list(morphology.morphology_feature_names())      # 133
+RESPIRATORY_FEATURES = list(respiratory.RESP_FEATURE_NAMES)          # 28
 PRV_FEATURES = list(prv.PRV_FEATURE_NAMES)                           # 45
 FEATURE_GROUPS = {"PPG morphology": MORPHOLOGY_FEATURES,
                   "PPG respiratory": RESPIRATORY_FEATURES,
@@ -54,7 +54,7 @@ def extract_window_features(ppg, fs, invert=False, min_coverage=C.RESP_MIN_COVER
     # ---- morphology ----
     try:
         _filtered, scaled = clean_ppg(raw, fs)
-        vrow, _waves, n_cycles = morphology.segment_vascular_features(scaled, fs)
+        vrow, _waves, n_cycles = morphology.segment_morphology_features(scaled, fs)
         vrow = np.asarray(vrow, np.float32)
     except Exception:
         vrow, n_cycles = np.full(len(MORPHOLOGY_FEATURES), np.nan, np.float32), 0
@@ -62,7 +62,7 @@ def extract_window_features(ppg, fs, invert=False, min_coverage=C.RESP_MIN_COVER
 
     # ---- respiratory ----
     try:
-        sf = respiratory.segment_surrogate_features(raw, fs)
+        sf = respiratory.segment_respiratory_features(raw, fs)
         cov = sf["coverage"]
         cov3 = (cov["riav"], cov["riiv"], cov["rifv"])
         has_resp = min(cov3) >= float(min_coverage)

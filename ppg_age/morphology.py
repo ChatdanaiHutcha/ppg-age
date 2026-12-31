@@ -6,7 +6,7 @@ onset). Nineteen features are taken from every cycle: twelve waveform features
 cycle into an incident and a reflected wave with two Gaussian functions. The 19
 cycle features are then summarised over the window with seven statistics.
 
-Entry point: :func:`segment_vascular_features`.
+Entry point: :func:`segment_morphology_features`.
 """
 
 import numpy as np
@@ -52,8 +52,8 @@ BASE_FEATURES = WAVEFORM_FEATURES + GMM_FEATURES
 STAT_NAMES = ["median", "iqr", "mean", "std", "p05", "p95", "p95_05"]
 
 
-def vascular_feature_names():
-    """The 133 ``feature_vascular`` column names (feature-major, stat-minor)."""
+def morphology_feature_names():
+    """The 133 morphology feature names (feature-major, stat-minor)."""
     return [f"{feat}_{stat}" for feat in BASE_FEATURES for stat in STAT_NAMES]
 
 
@@ -110,8 +110,8 @@ def calculate_sys_width(ppg, percent_h, sys_amp, peak_idx_local):
     """Systolic width at a relative height (interpolated rising/falling crossings).
 
     Returns ``(width_samples, rise, fall, norm_ppg, target_h)`` or
-    ``(None, None, None)`` when a crossing is missing (caller treats the short
-    tuple as a failure and skips the cycle, exactly as the reference does).
+    ``(None, None, None)`` when a crossing is missing (the caller treats the short
+    tuple as a failure and skips the cycle).
     """
     ppg = normalize(ppg)
     onset_val = ppg[0]
@@ -148,7 +148,7 @@ def max_slope_with_index(ppg, idx_start, idx_end, fs):
 def cut_into_cycle_modify(ppg_signal, sampling, return_indices=False):
     """Cut a PPG segment into cardiac cycles using derivative-based onsets.
 
-    Mirrors the reference ``cut_into_cycle_modify``: systolic peaks via
+    Systolic peaks via
     ``nk.ppg_findpeaks``; onset = nearest 3rd-derivative peak left of each
     systolic peak with an upstroke >= 120 ms; a cycle spans consecutive valid
     onsets. Each cycle is resampled to *sampling* points. With
@@ -258,7 +258,7 @@ def extract_feature_slope(ppg_cycle_resampled, start_idx, end_idx, sys_idx, fs):
 
 
 def _waveform_cycle_features(ppg_cycle_resampled, start_idx, end_idx, sys_idx, fs):
-    """The kept (12) source-1 features for one cycle, or None on any failure."""
+    """The 12 waveform features for one cycle."""
     (pulse_interval, sys_time, width_list, sys_to_off, inst_rate,
      r1, r2, r3, r4) = extract_feature_interval(
         ppg_cycle_resampled, start_idx, end_idx, sys_idx, WIDTH_PERCENT, fs)
@@ -401,7 +401,7 @@ def _agg_stats(values):
             float(p05), float(p95), float(p95 - p05)]
 
 
-def segment_vascular_features(ppg_segment, fs, resample_len=None,
+def segment_morphology_features(ppg_segment, fs, resample_len=None,
                               gmm_M=GMM_M, gmm_n_init=GMM_N_INIT,
                               corr_threshold=GMM_CORR_THRESHOLD):
     """Cycle-cut one cleaned PPG segment and aggregate to the 133-value row.
@@ -436,7 +436,7 @@ def segment_vascular_features(ppg_segment, fs, resample_len=None,
         try:
             wav = _waveform_cycle_features(cyc, start, end, sys_idx, fs)
         except Exception:
-            continue                                  # source-1 failed -> drop
+            continue                                  # waveform features failed -> drop
         gmm_out = _gmm_cycle_features(cyc, start, end, sys_idx, fs,
                                       gmm_M=gmm_M, gmm_n_init=gmm_n_init,
                                       corr_threshold=corr_threshold)

@@ -1,5 +1,6 @@
-numpy
-scipy
-scikit-learn
-neurokit2
-torch        # only needed for ppg_age/age_model.py
+# Versions used for the results in the paper (Python 3.11).
+numpy==2.4.2
+scipy==1.16.0
+scikit-learn==1.8.0
+neurokit2==0.2.10
+torch==2.7.0        # only needed for ppg_age/age_model.py

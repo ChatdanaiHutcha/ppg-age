@@ -7,7 +7,7 @@ RIAV (respiratory-induced amplitude variation, onset-to-peak amplitude), RIIV
 interpolated to 4 Hz, breaths are detected on it, and the features describe the
 breath waveform and the respiratory rate.
 
-Entry point: :func:`segment_surrogate_features`.
+Entry point: :func:`segment_respiratory_features`.
 """
 
 import numpy as np
@@ -21,13 +21,13 @@ from .preprocessing import clean_ppg
 _trapz = getattr(np, "trapezoid", None) or getattr(np, "trapz")
 
 
-SURR_FS = 4.0
+RESP_FS = 4.0
 
 
 SEG_SECONDS = 300
 
 
-def beat_surrogates(scaled, fs):
+def beat_resp_samples(scaled, fs):
     """Per-beat RIAV / RIIV / RIFV samples from a cleaned (min-max) PPG segment.
 
     Cycles are cut with :func:`morphology.cut_into_cycle_modify` (same detector as
@@ -36,7 +36,7 @@ def beat_surrogates(scaled, fs):
     it and pair it with the cycle's onset.
 
     Returns a dict with the min-max ``norm`` signal, ``fs``, matched
-    ``onset_i`` / ``peak_i`` sample indices, and the per-beat surrogate samples
+    ``onset_i`` / ``peak_i`` sample indices, and the per-beat respiratory samples
     ``(t_riav, riav)``, ``(t_riiv, riiv)``, ``(t_rifv, rifv)`` (times in seconds).
     """
     fs = float(fs)
@@ -114,25 +114,25 @@ def interp_to_grid(t, v, grid, method):
     raise ValueError(f"unknown interp method {method!r}")
 
 
-def surrogate_grid(seg_seconds=SEG_SECONDS, surr_fs=SURR_FS):
-    """The uniform surrogate time grid (seconds)."""
-    return np.arange(0.0, seg_seconds, 1.0 / surr_fs)
+def resp_grid(seg_seconds=SEG_SECONDS, resp_fs=RESP_FS):
+    """The uniform time grid of the respiratory signals (seconds)."""
+    return np.arange(0.0, seg_seconds, 1.0 / resp_fs)
 
 
-def segment_resp_surrogates_v3(raw_ppg, fs, interp="linear", surr_fs=SURR_FS,
+def segment_resp_signals(raw_ppg, fs, interp="linear", resp_fs=RESP_FS,
                                seg_seconds=SEG_SECONDS, apply_filter=True,
                                band=(0.08, 0.70), order=2, amp_signal="minmax"):
     """RIAV / RIIV(peak) / RIFV as 4 Hz signals from one PPG segment (NOT z-scored).
 
-    Preprocessing + cycle cut = the vascular feature pipeline (``clean_ppg`` ->
+    Preprocessing + cycle cut = the morphology feature pipeline (``clean_ppg`` ->
     ``cut_into_cycle_modify``). If *apply_filter*, each 4 Hz signal is band-passed
     with an *order*-order Butterworth ``band`` (Hz), zero-phase (``filtfilt``);
     otherwise it is left as the raw interpolated signal. Returns ``scaled`` /
     ``fs`` / ``grid`` / ``beats`` and ``riav`` / ``riiv`` / ``rifv``.
     """
     filtered, scaled = clean_ppg(raw_ppg, fs)
-    b = beat_surrogates(scaled, fs)
-    grid = surrogate_grid(seg_seconds, surr_fs)
+    b = beat_resp_samples(scaled, fs)
+    grid = resp_grid(seg_seconds, resp_fs)
     oi, pk, norm = b["onset_i"], b["peak_i"], b["norm"]
     # amplitude source: "minmax" = per-segment min-max [0,1] (norm); "filtered" =
     # the band-passed (NOT min-max) cleaned PPG, keeping absolute amplitude.
@@ -149,7 +149,7 @@ def segment_resp_surrogates_v3(raw_ppg, fs, interp="linear", surr_fs=SURR_FS,
     else:
         t_fv = v_fv = np.array([], float)
 
-    ba = _sg.butter(order, list(band), btype="band", fs=surr_fs) if apply_filter else None
+    ba = _sg.butter(order, list(band), btype="band", fs=resp_fs) if apply_filter else None
 
     def proc(t, v):
         s = interp_to_grid(t, v, grid, interp)          # 4 Hz, no normalization
@@ -185,9 +185,9 @@ def _resolve_prominence(prominence, x):
     return float(prominence)
 
 
-def resp_cycle_detail(sig, fs=SURR_FS, distance=6, prominence=None,
+def resp_cycle_detail(sig, fs=RESP_FS, distance=6, prominence=None,
                       rr_range=(5.0, 40.0)):
-    """find_peaks-based respiratory cycles for a surrogate signal.
+    """find_peaks-based respiratory cycles for a respiratory signal.
 
     Peaks = ``find_peaks(sig)`` and troughs = ``find_peaks(-sig)`` (same
     *distance* in samples and *prominence*). *prominence* may be a number, or a
@@ -247,9 +247,9 @@ def _agg(vals, stat):
     raise ValueError(stat)
 
 
-def surrogate_cycle_metrics(sig, fs=SURR_FS, distance=6, prominence=None,
+def resp_cycle_metrics(sig, fs=RESP_FS, distance=6, prominence=None,
                             rr_range=(5.0, 40.0)):
-    """Per-cycle morphology metrics for a surrogate signal (findpeaks cycles).
+    """Per-cycle morphology metrics for a respiratory signal (findpeaks cycles).
 
     Returns ``(metrics, detail)`` where *metrics* is a list of dicts
     ``{start, peak, end, amplitude, rising_time, falling_time, rising_slope,
@@ -277,7 +277,7 @@ def surrogate_cycle_metrics(sig, fs=SURR_FS, distance=6, prominence=None,
     return out, det
 
 
-def surrogate_features_amp(metrics, prefix):
+def resp_features_amp(metrics, prefix):
     """The 11 RIAV/RIIV segment features from per-cycle *metrics*."""
     g = lambda k: [m[k] for m in metrics]
     return {
@@ -295,7 +295,7 @@ def surrogate_features_amp(metrics, prefix):
     }
 
 
-def surrogate_features_rifv(metrics, prefix="rifv"):
+def resp_features_rifv(metrics, prefix="rifv"):
     """The 6 RIFV segment RR features from per-cycle *metrics*."""
     rr = [m["rr"] for m in metrics]
     return {
@@ -308,27 +308,27 @@ def surrogate_features_rifv(metrics, prefix="rifv"):
     }
 
 
-def segment_surrogate_features(raw_ppg, fs, interp="linear", surr_fs=SURR_FS,
+def segment_respiratory_features(raw_ppg, fs, interp="linear", resp_fs=RESP_FS,
                                seg_seconds=SEG_SECONDS, band=(0.08, 0.70), order=2,
                                distance=6, prominence="0.3*IQR", rr_range=(5.0, 40.0),
                                amp_signal="minmax"):
-    """All RIAV/RIIV/RIFV cycle features for one PPG segment (filtered surrogates).
+    """All RIAV/RIIV/RIFV cycle features for one PPG segment (filtered respiratory signals).
 
     *amp_signal* = ``"minmax"`` (per-segment [0,1]) or ``"filtered"`` (band-passed,
     non-normalized amplitude). Returns ``{res, metrics, features, coverage,
     n_cycles}``.
     """
-    res = segment_resp_surrogates_v3(raw_ppg, fs, interp, surr_fs, seg_seconds,
+    res = segment_resp_signals(raw_ppg, fs, interp, resp_fs, seg_seconds,
                                      apply_filter=True, band=band, order=order,
                                      amp_signal=amp_signal)
     metrics, feats, coverage, n_cycles = {}, {}, {}, {}
     for key in ("riav", "riiv", "rifv"):
-        m, det = surrogate_cycle_metrics(res[key], surr_fs, distance, prominence, rr_range)
+        m, det = resp_cycle_metrics(res[key], resp_fs, distance, prominence, rr_range)
         metrics[key] = (m, det)
         coverage[key] = (sum(mm["dur"] for mm in m) / float(seg_seconds)) if m else 0.0
         n_cycles[key] = len(m)
-        feats.update(surrogate_features_amp(m, key) if key != "rifv"
-                     else surrogate_features_rifv(m, "rifv"))
+        feats.update(resp_features_amp(m, key) if key != "rifv"
+                     else resp_features_rifv(m, "rifv"))
     return {"res": res, "metrics": metrics, "features": feats,
             "coverage": coverage, "n_cycles": n_cycles}
 
@@ -345,4 +345,4 @@ RIFV_FEAT_NAMES = ["rifv_median_rr_segment", "rifv_mean_rr_segment", "rifv_sd_rr
                    "rifv_iqr_rr_segment", "rifv_rmssd_rr_segment", "rifv_cv_rr_segment"]
 
 
-SURR_FEATURE_NAMES = _amp_feat_names("riav") + _amp_feat_names("riiv") + RIFV_FEAT_NAMES
+RESP_FEATURE_NAMES = _amp_feat_names("riav") + _amp_feat_names("riiv") + RIFV_FEAT_NAMES
