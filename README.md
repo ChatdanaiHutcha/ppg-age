@@ -25,6 +25,7 @@ It does not contain the datasets, the dataset loaders, or the training scripts.
 | [ppg_age/config.py](ppg_age/config.py) | Default settings used in the paper (sampling rates, filter, thresholds) |
 | [docs/feature_definitions.md](docs/feature_definitions.md) | Definition of every feature |
 | [docs/feature_list.csv](docs/feature_list.csv) | The 206 feature names, one row each, with group and definition |
+| [docs/experiment2_flowchart.png](docs/experiment2_flowchart.png) | Procedure of Experiment 2 (schematic) |
 | [results/experiment1_age_association.csv](results/experiment1_age_association.csv) | Experiment 1: every feature in every dataset |
 | [results/experiment3_bp_age_gap.csv](results/experiment3_bp_age_gap.csv) | Experiment 3: the eight comparisons |
 | [examples/example_usage.py](examples/example_usage.py) | Runnable example on a synthetic signal |
@@ -137,6 +138,18 @@ The network was trained with the mean absolute error and the Adam optimizer for 
 | Batch size | 16, 32, or 64 |
 
 The age of a subject is the mean prediction over all of the subject's windows. Trained weights are not included.
+
+### How Experiment 2 uses the age model
+
+Experiment 2 asks how large an age difference the PPG can distinguish. It has three steps:
+
+![Procedure of Experiment 2](docs/experiment2_flowchart.png)
+
+1. **Estimate age.** The age model gives one age for every 300-second window. The predicted age of a subject is the mean over the subject's windows. One model was trained on MESA and one on PulseDB-VitalDB, each with five-fold cross-validation, and only the predictions for the validation subjects are used.
+2. **Check each pair.** Every two validation subjects in the same fold and the same BMI class form a pair. The pair is correct when the subject who is older is also predicted as older, and wrong when the order is reversed. The predicted ages are those of step 1.
+3. **Find the age gap.** The probability of a correct order is modeled against the age difference of the pair with a logistic generalized additive model. The age gap is the age difference at which this probability reaches 0.8. Its 95% confidence interval comes from 2,000 bootstrap samples over subjects.
+
+The figure is a schematic: the ages in step 2 and the curve in step 3 are examples, not results. In step 2, the open circle is the younger subject of the pair and the filled circle is the older one. The code for the pairing and the model fit of steps 2 and 3 is not included in this repository.
 
 ## Blood pressure model (Experiment 3)
 
